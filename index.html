@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital | ADS</title>
+    <!-- Amarração correta com sua pasta CSS -->
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body>
+    <header class="secao-topo">
+        <div class="topo-conteudo">
+            <div class="topo-texto">
+                <div class="janela-slider">
+                    <div class="slider-textos" id="sliderTextos">
+                        <div class="texto-item">
+                            <h1>Proteja-se contra<br>golpes digitais</h1>
+                            <p>Todo dia é dia de se cuidar! Proteja suas informações e evite golpes na internet.</p>
+                        </div>
+                        <div class="texto-item">
+                            <h1>Golpe do Novo<br>Número no Whats</h1>
+                            <p>Se um parente pedir dinheiro por um novo número, ligue para confirmar antes de qualquer envio.</p>
+                        </div>
+                        <div class="texto-item">
+                            <h1>Cuidado com o<br>Golpe do Pix</h1>
+                            <p>Desconfie de prêmios ou "investimentos" que exigem transferências. Bancos não pedem sua senha.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Container de botões organizado -->
+                <div class="container-botoes">
+                    <button class="botao-seta" onclick="mudarSlide()">→</button>
+                    <a href="pagina.html" class="botao-seta">💡</a>
+
+
+
+
+                </div>
+            </div>
+                 
+            <div class="topo-imagem">
+                <div class="imagem-wrapper">
+                    <img src="img/arte.png" alt="Personagem">
+                    <div class="monitor-container">
+                        <div class="monitor-slider" id="monitorSlider">
+                            <div class="monitor-info"><span>SISTEMA<br>OK</span></div>
+                            <div class="monitor-info"><span>FAKE<br>NUMBER</span></div>
+                            <div class="monitor-info"><span>ALERTA<br>PIX</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p><strong>Desenvolvido por Rafael Maidana</strong> | ADS 2026</p>
+            <div class="redes-sociais">
+                <a href="https://instagram.com" target="_blank">📸 @seuinstagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let indiceSlideAtual = 0;
+        const containerTexto = document.getElementById("sliderTextos");
+        const containerMonitor = document.getElementById("monitorSlider");
+        const totalDeSlides = document.querySelectorAll(".texto-item").length;
+
+        function mudarSlide() {
+            indiceSlideAtual++;
+            if (indiceSlideAtual >= totalDeSlides) {
+                indiceSlideAtual = 0;
+            }
+            containerTexto.style.transform = `translateX(-${indiceSlideAtual * 100}%)`;
+            containerMonitor.style.transform = `translateY(-${indiceSlideAtual * 100}%)`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+/* ==========================================================
+   1. CONFIGURAÇÕES GERAIS (RESET E BODY)
+   ========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #0d4d2c;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh; 
+    overflow: hidden; 
+    width: 100%;
+}
+
+/* ==========================================================
+   2. SEÇÃO PRINCIPAL (PC / DESKTOP)
+   ========================================================== */
+.secao-topo {
+    flex: 1; 
+    background: linear-gradient(to right, #ff5a00 60%, #0d4d2c 40%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+}
+
+.topo-conteudo {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1600px;
+}
+
+.topo-texto {
+    flex: 1;
+    min-width: 500px;
+    z-index: 20;
+}
+
+.janela-slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider-textos {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.texto-item {
+    min-width: 100%;
+}
+
+.texto-item h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.texto-item p {
+    font-size: 1.3rem;
+    max-width: 450px;
+}
+
+/* --- UPGRADE: CONTAINER E BOTÕES LADO A LADO --- */
+.container-botoes {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Espaço entre a seta e a lâmpada */
+    margin-top: 30px;
+}
+
+.botao-seta {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    /* Alinhamento perfeito do conteúdo (seta/emoji) */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Remove o traço do link */
+    padding: 0;
+}
+
+.botao-seta:hover {
+    background: white;
+    color: #ff5a00;
+}
+
+/* ==========================================================
+   3. IMAGEM E MONITOR
+   ========================================================== */
+.topo-imagem {
+    flex-shrink: 0;
+}
+
+.imagem-wrapper {
+    position: relative;
+    display: inline-block;
+    transform: translate(-170px, -50px); 
+}
+
+.imagem-wrapper img {
+    display: block;
+    width: 1100px; 
+    height: auto;
+}
+
+.monitor-container {
+    position: absolute;
+    z-index: 10;
+    overflow: hidden;
+    top: 40%;
+    left: 53%;
+    width: 13%;
+    height: 17%;
+    transform: perspective(1000px) rotateY(5deg) rotateX(2deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.monitor-slider {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.monitor-info {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #00ffcc;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* ==========================================================
+   4. RODAPÉ (GERAL)
+   ========================================================== */
+.rodape {
+    background-color: #08361f;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-top: 2px solid #ff5a00;
+    height: 110px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; 
+    z-index: 100;
+}
+
+.rodape-conteudo p {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.redes-sociais a {
+    color: #ff5a00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ==========================================================
+   5. UPGRADE: ESTILO DA PÁGINA SECUNDÁRIA (DICAS)
+   ========================================================== */
+/* Se a página tiver o fundo verde do body, o cartão branco destaca bem */
+.cartao {
+    background: white;
+    color: #333;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 80px auto;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.cartao h1 {
+    color: #ff5a00;
+    margin-bottom: 15px;
+}
+
+.lista {
+    text-align: left;
+    list-style: none;
+    margin: 25px 0;
+}
+
+.lista li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1rem;
+}
+
+.botao-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    color: #ff5a00;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #ff5a00;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background: #ff5a00;
+    color: white;
+}
+
+/* ==========================================================
+   6. AJUSTES PARA CELULAR (MEDIA QUERY)
+   ========================================================== */
+@media (max-width: 900px) {
+    body {
+        position: fixed; 
+        overflow: hidden;
+    }
+
+    .secao-topo {
+        background: linear-gradient(to bottom, #ff5a00 48%, #0d4d2c 48%);
+        padding: 10px 10px 0 10px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; 
+        overflow: hidden;
+    }
+
+    .topo-conteudo {
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+    }
+
+    .topo-texto {
+        min-width: 100%;
+        margin-bottom: 5px;
+        flex-shrink: 0;
+    }
+
+    .texto-item h1 {
+        font-size: 1.7rem;
+    }
+
+    .texto-item p {
+        font-size: 0.9rem;
+    }
+
+    .container-botoes {
+        justify-content: center; /* Centraliza botões no mobile */
+        margin-top: 15px;
+    }
+
+    .botao-seta {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+
+    .topo-imagem {
+        margin-top: auto; 
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .imagem-wrapper {
+        transform: translate(0, 25px) !important; 
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .imagem-wrapper img {
+        width: 100%;
+        max-width: 420px; 
+        height: auto;
+        display: block;
+    }
+
+    .monitor-container {
+        top: 38%;
+        left: 52%;
+        width: 16%;
+        height: 20%;
+        transform: perspective(1000px) rotateY(5deg) rotateX(2deg) scale(1.2);
+    }
+
+    .rodape {
+        height: 55px;
+        padding: 2px;
+        border-top: 1px solid #ff5a00;
+        z-index: 110;
+    }
+
+    .rodape-conteudo p {
+        font-size: 0.6rem;
+        margin-bottom: 0px;
+        line-height: 1.1;
+    }
+
+    .redes-sociais a {
+        font-size: 0.65rem;
+    }
+
+    /* Ajuste do cartão de dicas no mobile */
+    .cartao {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
+
+
+
+
+
+
